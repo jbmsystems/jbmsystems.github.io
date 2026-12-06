@@ -26,8 +26,13 @@ ersätter beslutet 2026-11-30 att inte visa det). Alltid generellt "X+ års erfa
   `src/assets/logo.svg`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: loggan och ikonerna (genereras av `scripts/logo.py`).
   `src/assets/og.png`: delningsbilden 1200 × 630 (genereras av `scripts/og.py`; kör den om rubriken i hero eller loggan ändras).
 - `scripts/build.py`: bygger hela sajten till `dist/` (ignoreras av git): `index.html` med loggan som SVG-kod (`{{LOGO}}`,
-  färg via currentColor) och `azure.png` som base64, `404.html`, `img/*.webp`, `fonts/`, ikonerna, `og.png`, `robots.txt`,
+  färg via currentColor), `404.html`, `img/*.webp`, `img/azure.png`, `fonts/`, ikonerna, `og.png`, `robots.txt`,
   `sitemap.xml` och `profiler/`. Porträtten och typsnitten är egna filer sedan 2026-12-03 (sidan gick från 660 till 110 kB).
+  **Förrendering** (2026-12-06): build.py kör sidan i Chromium utan nät (Playwright, reducerad rörelse) och skriver in det
+  som `render()` ritar för teknikbandet, tjänsterna, teamet, referenserna och Fler uppdrag på svenska, så att sökmotorer,
+  AI-sök och länkförhandsvisningar som inte kör JavaScript ser innehållet. `render()` skriver samma sak igen när sidan
+  laddas. Deployen installerar Playwright och använder Chrome på byggmaskinen; saknas Playwright lokalt byggs sidan utan
+  förrendering (med en varning). Därför är Azure-loggan en egen fil, inte base64 (annars hamnar den två gånger i sidan).
 - `scripts/logo.py`: bygger loggan av glyferna i `src/fonts` (kräver `pip install fonttools brotli playwright`) och skriver
   filerna i `src/assets` och `brand/`. Kör den om loggan ändras; rita inte om loggan för hand.
 - `brand/`: loggfiler att använda utanför sidan: `jbm-logo-svart.svg`/`-vit.svg` (ljus/mörk bakgrund), `jbm-systems-*.svg`
