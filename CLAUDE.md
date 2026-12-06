@@ -103,8 +103,11 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   och en rad (knappen "Kopiera som text" togs bort 2026-12-03 kväll, beslut av Johan).
   Till höger rader med etikett och värde som på referensbladen; en kolumn under 1100 px. Ordning:
   Roller (konturtaggar `.roles`), Bolag (namn, org.nr och "Stockholm", inte Haninge),
-  Säkerhet, Certifiering, Plats och språk, Profiler och CV, Kontakt. Säte och Avtal är inte egna rader längre (avtalen står
-  under "Som underleverantör").
+  Säkerhet, Certifiering, Plats och språk, Profiler och CV (direktlänkar till de fyra profil-PDF:erna, `#fpdf`, språket följer
+  SV/EN; 2026-12-06), Kontakt. Säte och Avtal är inte egna rader längre (avtalen står under "Som underleverantör").
+  Ankaret `#fakta` sitter på en ram utan animering (`.fwrap`) runt `.fakta`: annars räknar webbläsaren hoppet från bladets
+  förskjutna läge innan det glidit upp, och rubriken hamnar under kanten. Sektionerna har ingen `scroll-padding` på desktop
+  (bara under 900 px), eftersom de har egen luft överst.
 - **Scrollanimering** (2026-12-03, beteendet hämtat från modulai.io på Johans begäran, egen kod): rubrikerna (h1, h2)
   glider upp ord för ord bakom en mask (`.rw`, 0,85 s, easeOutCirc `cubic-bezier(.075,.82,.165,1)`, 50 ms mellan orden),
   små rubriker i mono (`.eb`) och raden under rubriken i hero (`.hline`) tonas fram tecken för tecken (`.rc`, 0,1 s, 10 ms mellan tecknen; den riktiga
@@ -149,8 +152,10 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   står på sidan. Fullständiga CV:n med kunder och referenser skickas bara på begäran.
 - **Bokning:** `CAL_LINK = 'jbmsystems/introsamtal'` bäddar in Cal.com inline i `#calembed`. Cal.com laddas först när
   besökaren närmar sig Kontakt (900 px före), klickar på en bokningslänk eller kommer till `#kontakt` direkt.
-  Om Cal.com inte laddat efter 8 s visas ett eget reservkort (kalender + tider) som skickar
-  förfrågan via mailto. Reservkortet ska spegla Cal.com: 30 min, Cal Video, tider enligt `WIN`
+  Blockeras Cal.com (skriptet ger fel eller Cal.com säger `linkFailed`, vanligt på myndighetsnät) visas ett eget reservkort
+  (kalender + tider) direkt, och har inget laddat efter 8 s visas det ändå. Reservkortet skickar förfrågan via mailto.
+  Cal.com får samma bakgrund som rutan (#151515) och ingen egen ram (`cal-bg`, `cal-bg-muted`, `cal-border-booker` i
+  `cssVarsPerTheme`), så att bokningen inte blir en ruta i rutan (2026-12-06). Reservkortet ska spegla Cal.com: 30 min, Cal Video, tider enligt `WIN`
   (samma veckoschema som i Cal.com) och `OVR` (samma date overrides; dagar utan tider går inte att välja), 90 dagar framåt, tidszon Europe/Stockholm.
 
 ## Cal.com (konto jbmsystems)
