@@ -50,9 +50,11 @@
 body[data-mode=light]{color-scheme:light;--bg:#f7f7f5;--panel:#ececea;--panel2:#e4e4e1;--ink:#121211;--mute:#55554f;--grey:#66665f;--line:#d9d9d4;--chip:#cfcfc9;--edge:transparent;--band:#fff;--red:#c42b22;--s1:#f7dccb;--s2:#f2e8db;--s3:#e9e7e2;--s4:#fdfcfa;--sgo:1;--sred:#a3221b}
 body[data-mode=dark]{color-scheme:dark;--bg:#0e0e0d;--panel:#191917;--panel2:#21211f;--ink:#ecebe7;--mute:#a9a9a3;--grey:#8e8e88;--line:#2b2b28;--chip:#3a3a36;--edge:#262624;--band:#191917;--red:#f25a4f;--s1:#1f1411;--s2:#1c1713;--s3:#1a1918;--s4:#141413;--sgo:.62;--sred:#f25a4f}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-@media(max-width:900px){html{scroll-padding-top:72px}}
-#fakta{scroll-margin-top:72px}
+/* Sektionerna har egen luft överst, så ankarlänkarna behöver ingen scroll-padding på desktop (24 px visade en remsa av
+   teknikbandet över Tjänster). #fakta är en ram utan luft ovanför och hamnar 96 px ner, under menyn. */
+html{scroll-behavior:smooth}
+#fakta{scroll-margin-top:96px}
+@media(max-width:900px){html{scroll-padding-top:72px}#fakta{scroll-margin-top:72px}}
 main:focus{outline:0}
 .skip{position:fixed;left:16px;top:-80px;z-index:60;padding:12px 16px;border-radius:8px;background:#f0efeb;color:#121211;font-weight:500;text-decoration:none;transition:top .2s}
 .skip:focus{top:16px}
@@ -251,7 +253,8 @@ footer.dark{border:0}
 .way .wfoot .cvl{color:var(--ink)}
 .way .wfoot .cvl:hover{color:var(--dot)}
 /* Fakta för avrop: ett datablad, inte ett fjärde kort. Vänster: rubrik, en rad och knappen. Höger: rader som på referensbladen. */
-.fakta{margin-top:clamp(40px,4vw,64px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,72px);background:var(--band);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,2.6vw,40px)}
+.fwrap{margin-top:clamp(40px,4vw,64px)}
+.fakta{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,72px);background:var(--band);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,2.6vw,40px)}
 .fhead{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .fhead h3{font-size:clamp(26px,2.3vw,32px);line-height:1.1}
 .fhead p{color:var(--mute);font-size:15px;line-height:1.55;max-width:34ch}
@@ -472,7 +475,7 @@ footer{position:relative;overflow:hidden;margin:0;border-radius:0;padding-block:
           <ul class="incl"><li data-t="w3i1">AI och språkmodeller</li><li data-t="w3i2">Data och integration</li><li data-t="w3i3">Systemutveckling</li><li data-t="w3i4">Plattform och DevOps</li></ul>
           <p class="wfoot"><span data-t="w3p">Bemannas med konsulterna här på sidan.</span><a class="cvl" href="#teamet" data-t="w3l">Se teamet →</a></p></div>
       </div>
-      <div class="fakta" id="fakta">
+      <div class="fwrap" id="fakta"><div class="fakta">
         <div class="fhead"><h3 data-t="fk">Fakta för avrop</h3><p data-t="fkp">Det mäklare och avropare brukar fråga efter.</p></div>
         <dl id="fdl">
           <div class="frole"><dt data-t="d3">Roller</dt><dd><span data-t="d3a">Fyra konsulter. Kan offereras som</span>
@@ -481,10 +484,10 @@ footer{position:relative;overflow:hidden;margin:0;border-radius:0;padding-block:
           <div><dt data-t="d5">Säkerhet</dt><dd data-t="d5v">Svenska medborgare, kan säkerhetsprövas</dd></div>
           <div><dt data-t="d10">Certifiering</dt><dd data-t="d10v">Johan Marbinah och Sylwester Liljegren: AI-102 (Microsoft Certified: Azure AI Engineer Associate)</dd></div>
           <div><dt data-t="d6">Plats och språk</dt><dd data-t="d6v">Hybrid eller på plats i Stockholm, svenska och engelska</dd></div>
-          <div><dt data-t="d7">Profiler och CV</dt><dd data-t="d7v">En profil per konsult som PDF på jbmsystems.se, fullständiga CV i er mall på begäran</dd></div>
+          <div><dt data-t="d7">Profiler och CV</dt><dd><span data-t="d7v">Profiler (PDF):</span> <span id="fpdf"><a href="profiler/johan-marbinah-sv.pdf" download>Johan</a>, <a href="profiler/malik-musovic-sv.pdf" download>Malik</a>, <a href="profiler/bari-hisham-sv.pdf" download>Bari</a>, <a href="profiler/sylwester-liljegren-sv.pdf" download>Sylwester</a></span>. <span data-t="d7w">Fullständiga CV i er mall på begäran</span></dd></div>
           <div><dt data-t="d9">Kontakt</dt><dd><a href="mailto:kontakt@jbmsystems.se">kontakt@jbmsystems.se</a></dd></div>
         </dl>
-      </div>
+      </div></div>
     </div>
   </section>
 
@@ -587,7 +590,7 @@ e5:"Work with us",s5:"Through your framework agreement or directly.",
 w2:"As a subcontractor",w2d:"For framework agreement suppliers and consultant brokers.",w2i1:"Subcontracting agreement on your terms",w2i2:"Security protection agreement",w2i3:"Data processing agreement",w2i4:"CVs in your template",w2p:"You own the client relationship.",w2l:"Key facts for call-offs →",
 w1:"AI pre-study, fixed price",w1d:"For municipalities and agencies, sized to stay under the direct award threshold.",w1i1:"Workshop with the business and IT",w1i2:"Current-state analysis of data and systems",w1i3:"AI roadmap with prioritised steps",w1i4:"Pilot proposal with scope and price",w1p:"Fixed price, quote after a first call.",w1l:"Book an intro call →",
 w3:"As a team",w3d:"Two to four consultants on the same assignment.",w3i1:"AI and language models",w3i2:"Data and integration",w3i3:"Software development",w3i4:"Platform and DevOps",w3p:"Staffed by the consultants on this page.",w3l:"Meet the team →",
-fk:"Key facts for call-offs",fkp:"What brokers and buyers usually ask for.",d1:"Company",d1v:"JBM Systems AB, company reg. no.",d3:"Roles",d3a:"Four consultants. Available as",ro1:"AI engineer",ro2:"data engineer/ETL developer",ro3:"BI developer",ro4:"platform engineer/DevOps",ro5:"software engineer (full-stack)",ro6:"integration developer",d5:"Security",d5v:"Swedish citizens, eligible for security vetting",d10:"Certification",d10v:"Johan Marbinah and Sylwester Liljegren: AI-102 (Microsoft Certified: Azure AI Engineer Associate)",d6:"Location and language",d6v:"Hybrid or on site in Stockholm, Swedish and English",d7:"Profiles and CVs",d7v:"A PDF profile per consultant on jbmsystems.se, full CVs in your template on request",d9:"Contact",
+fk:"Key facts for call-offs",fkp:"What brokers and buyers usually ask for.",d1:"Company",d1v:"JBM Systems AB, company reg. no.",d3:"Roles",d3a:"Four consultants. Available as",ro1:"AI engineer",ro2:"data engineer/ETL developer",ro3:"BI developer",ro4:"platform engineer/DevOps",ro5:"software engineer (full-stack)",ro6:"integration developer",d5:"Security",d5v:"Swedish citizens, eligible for security vetting",d10:"Certification",d10v:"Johan Marbinah and Sylwester Liljegren: AI-102 (Microsoft Certified: Azure AI Engineer Associate)",d6:"Location and language",d6v:"Hybrid or on site in Stockholm, Swedish and English",d7:"Profiles and CVs",d7v:"PDF profiles:",d7w:"Full CVs in your template on request",d9:"Contact",
 e6:"Contact",s6:"Have an assignment or call-off coming up?",s6b:"Book a 30-minute intro call below at no cost, or email",
 copy:"Copy the text",bt:"Intro call",bm1:"30 minutes",bm2:"Video call, link in the confirmation",bm3:"Swedish time (Stockholm)",bp:"Selected time",bb:"← Change time",bf1:"Name",bf2:"Email",bf3:"Organisation",bf4:"What is it about? (optional)",bsend:"Send request",bd0:"Almost done",bd1:"Your email app opens with the request. Send it and we will get back to you to confirm the time. Nothing opened? Copy the text and email it to kontakt@jbmsystems.se.",bd2:"Open the email",bd3:"Change",
 fd:"AI, data and systems from four engineers in Stockholm.",f1:"Services",f2:"Company",f3:"Contact",fs1:"AI and language models",fs2:"Data and integration",fs3:"Software development",fs4:"Platform and DevOps",fb:"Book an intro call",lg:"JBM Systems AB · Company reg. no. 559394-4274 · Stockholm"};
@@ -672,6 +675,8 @@ const render=()=>{
   const lab=L?['Client','Consultant','Period','Outcome','Technology']:['Beställare','Konsult','Period','Resultat','Teknik'];
   document.getElementById('cases').innerHTML=cases.map(c=>`<article class="case"><div class="ctext"><h3>${c.t[L]}</h3><p>${c.d[L]}</p><div class="cfoot"><a class="btn sm out" href="${pdf(c.s)}" download target="_blank" rel="noopener">${DL}${poss(c.w)}</a></div></div><div class="cref dark"><dl><div><dt>${lab[0]}</dt><dd>${c.b[L]}</dd></div><div><dt>${lab[1]}</dt><dd>${c.w} (${c.r[L]})</dd></div><div><dt>${lab[2]}</dt><dd>${cap(since(c.per))}</dd></div>${c.res?`<div><dt>${lab[3]}</dt><dd>${c.res[L]}</dd></div>`:''}<div><dt>${lab[4]}</dt><dd>${tags(c.k)}</dd></div></dl></div></article>`).join('');
   document.getElementById('more').innerHTML=`<li class="mh" aria-hidden="true"><span>${L?'Client':'Beställare'}</span><span>${L?'Assignment':'Uppdrag'}</span><span>${L?'Consultant':'Konsult'}</span><span>Period</span></li>`+more.map(c=>`<li><span class="sec">${c.b[L]}</span><span class="t">${c.t[L]}</span><span class="who"><span class="av"><img src="${P[c.w.toLowerCase()]}" alt="" width="50" height="50" loading="lazy" decoding="async"></span>${c.w}</span><span class="per">${since(c.m)}</span></li>`).join('');
+  // Profilerna direkt i Fakta för avrop, så att mäklaren inte behöver leta upp dem i Teamet.
+  document.getElementById('fpdf').innerHTML=team.map(m=>`<a href="${pdf(m.s)}" download target="_blank" rel="noopener" aria-label="${poss(m.n)}">${first(m.n)}</a>`).join(', ');
   const bg=L?'Background':'Bakgrund';
   document.getElementById('team').innerHTML=team.map(m=>`<article class="panel person"><img src="${P[m.p]}" alt="${m.n}" width="520" height="520" loading="lazy" decoding="async"><div class="pid"><h3>${m.n}</h3><div class="prole">${m.r[L]}</div><div class="yrs">${m.y[L]}<span>${m.c[L]}</span></div><div class="edu">${m.e[L]}</div></div><p class="one">${m.o[L]}</p><div class="bg">${bg}: ${m.b}</div><div class="cvs"><span class="cvb"><a class="btn sm out" href="${pdf(m.s)}" download target="_blank" rel="noopener">${DL}${L?'Profile (PDF)':'Profil (PDF)'}</a>${m.li?`<a class="btn sm out li" href="${m.li}" target="_blank" rel="noopener" title="LinkedIn" aria-label="${m.n} ${L?'on LinkedIn':'på LinkedIn'}">${LI}</a>`:''}</span></div></article>`).join('');
 };
@@ -944,21 +949,27 @@ setLang(start);
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();sgOn=true;sgFill()}},{rootMargin:'800px 0px'});io.observe(document.getElementById('tjanster'))}else{sgOn=true;sgFill()}
 /* Cal.com: fyll i er länk (t.ex. 'jbmsystems/introsamtal') så ersätts formuläret av riktig bokning mot er kalender. Tomt = mejlförfrågan.
    Cal.com laddas först när besökaren närmar sig Kontakt (eller kommer till #kontakt direkt), så att ingen som bara läser
-   sidan skickas vidare till Cal.com. Laddar den inte inom 8 s visas reservkortet. */
+   sidan skickas vidare till Cal.com. Blockeras Cal.com (vanligt på myndighetsnät) visas reservkortet direkt, och har inget
+   laddat inom 8 s visas det ändå. */
 const CAL_LINK='jbmsystems/introsamtal';
 if(CAL_LINK){
   const box=document.getElementById('calembed'),form=document.getElementById('book');
   box.hidden=false;form.hidden=true;
   let calOn=false;
+  const fallback=()=>{box.hidden=true;form.hidden=false};
   const loadCal=()=>{
     if(calOn)return;calOn=true;
     try{
     (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
       Cal("init",{origin:"https://app.cal.com"});
       Cal("inline",{elementOrSelector:"#calembed",calLink:CAL_LINK,config:{layout:"month_view",theme:"dark"}});
-      Cal("ui",{theme:"dark",cssVarsPerTheme:{dark:{"cal-brand":"#e5352b"}},hideEventTypeDetails:false,layout:"month_view"});
+      // Samma bakgrund som rutan och ingen egen ram, så att bokningen inte blir en ruta i rutan.
+      Cal("ui",{theme:"dark",cssVarsPerTheme:{dark:{"cal-brand":"#e5352b","cal-bg":"#151515","cal-bg-muted":"#151515","cal-border-booker":"#151515"}},hideEventTypeDetails:false,layout:"month_view"});
+      Cal("on",{action:"linkFailed",callback:fallback});
     }catch(x){}
-    setTimeout(()=>{if(!box.querySelector('iframe')){box.hidden=true;form.hidden=false}},8000);
+    const js=document.querySelector('script[src="https://app.cal.com/embed/embed.js"]');
+    if(js)js.addEventListener('error',fallback);
+    setTimeout(()=>{if(!box.querySelector('iframe'))fallback()},8000);
   };
   if(location.hash==='#kontakt'||!('IntersectionObserver' in window))loadCal();
   else{

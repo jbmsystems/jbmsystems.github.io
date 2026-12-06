@@ -60,7 +60,6 @@ body{font-family:'Hanken Grotesk',sans-serif;color:#151515;background:#fff;font-
 .hero img{width:30mm;height:30mm;border-radius:50%;object-fit:cover}
 h1{font-size:25pt;font-weight:600;letter-spacing:-.025em;line-height:1.05}
 .role{font-size:12.5pt;margin-top:1.5mm}
-.role span{color:#e5352b}
 .years{font-size:8pt;color:#6b6b66;margin-top:1.5mm;letter-spacing:.04em}
 .grid{display:grid;grid-template-columns:1fr 52mm;gap:9mm;flex:1}
 h2{font-size:7.6pt;letter-spacing:.1em;text-transform:uppercase;color:#6b6b66;font-weight:500;margin:0 0 2.2mm}
@@ -80,7 +79,6 @@ h2::before{content:"/ ";color:#e5352b}
 .foot{position:absolute;left:0;right:0;bottom:0;height:17mm;background:#151515;color:#f1efe9;padding:0 16mm;
   display:flex;justify-content:space-between;align-items:center;font-size:8.6pt}
 .foot b{font-weight:600;color:#fff}
-.foot .r{color:#e5352b}
 """
 
 
@@ -112,7 +110,7 @@ def render(p: dict, lang: str) -> str:
 <style>{FONT_CSS}{CSS}</style></head><body><div class="page">
 <div class="top"><div class="logo">{LOGO}</div><div class="doc mono">{lab['doc']} · JBM Systems AB</div></div>
 <div class="hero"><img src="data:image/jpeg;base64,{photo}" alt="">
-<div><h1>{esc(p['name'])}</h1><div class="role">{esc(p['role'][lang])}<span>.</span></div>
+<div><h1>{esc(p['name'])}</h1><div class="role">{esc(p['role'][lang])}</div>
 <div class="years mono">{esc(p['years'][lang])}{' · ' + esc(p['focus'][lang]) if p.get('focus') else ''}</div></div></div>
 <div class="grid"><div class="main">
 <h2>{lab['summary']}</h2><p class="sum">{esc(p['summary'][lang])}</p>
@@ -124,7 +122,7 @@ def render(p: dict, lang: str) -> str:
 <section><h2>{lab['lang']}</h2><p>{esc(p['lang'][lang])}</p></section>
 <section><h2>{lab['work']}</h2><p>{esc(lab['workText'])}</p></section>
 </div></div>
-<div class="foot"><span>{lab['footer']} <b>kontakt@jbmsystems.se</b></span><span class="mono">jbmsystems.se<span class="r">.</span></span></div>
+<div class="foot"><span>{lab['footer']} <b>kontakt@jbmsystems.se</b></span><span class="mono">jbmsystems.se</span></div>
 </div></body></html>"""
 
 
