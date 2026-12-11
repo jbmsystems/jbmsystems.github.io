@@ -1,12 +1,12 @@
 # JBM Systems: hemsida (jbmsystems.se)
 
-Konsultbolaget JBM Systems AB (org.nr 559394-4274, Stockholm/Haninge). Fyra utvecklare
-(Malik Musovic, Bari Hisham, Johan Marbinah och sedan 2026-12-01 Sylwester Liljegren, AI-ingenjör / dataingenjör) med 4–7 års
-erfarenhet från bland annat Tietoevry, HiQ, Softronic och Forefront. Målet är att vinna uppdrag som underkonsult via konsultmäklare och
+Konsultbolaget JBM Systems AB (org.nr 559394-4274, Stockholm/Haninge). Tre utvecklare
+(Malik Musovic, Bari Hisham, Johan Marbinah) med 5–7 års
+erfarenhet från bland annat Tietoevry, HiQ och Softronic. Sidan visar de tre (beslut 2026-12-11, Johan): lägg inte till
+fler personer på sidan utan att Johan bett om det. Målet är att vinna uppdrag som underkonsult via konsultmäklare och
 ramavtalsleverantörer, framför allt mot offentlig sektor. Kontakt: kontakt@jbmsystems.se.
-Alla fyra är svenska medborgare, kan säkerhetsprövas och jobbar hybrid eller på plats (bekräftat 2026-11-28 för
-Malik, Bari och Johan, 2026-12-01 för Sylwester).
-Johan och Sylwester har AI-102 (Microsoft Certified: Azure AI Engineer Associate).
+Alla tre är svenska medborgare, kan säkerhetsprövas och jobbar hybrid eller på plats (bekräftat 2026-11-28).
+Johan har AI-102 (Microsoft Certified: Azure AI Engineer Associate).
 Det står i "Fakta för avrop" (raderna Säkerhet, Certifiering och Plats och språk) och i profilerna (rutan "Säkerhet och plats").
 Antal års erfarenhet visas per person på teamkorten (`team.y`, samma text som `years` i profilerna; beslut 2026-12-01,
 ersätter beslutet 2026-11-30 att inte visa det). Alltid generellt "X+ års erfarenhet", och kompetensområdena på raden under
@@ -73,7 +73,7 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   rutan undan och kommer tillbaka när man scrollar uppåt. "Meny" ligger före länkarna i DOM:en så att tabbordningen blir
   rätt. Fokusringen i menyn ritas innanför kontrollerna (annars klipps den). Första tabbstoppet är "Hoppa till innehållet".
 - **Hero** (omgjord 2026-12-04 på Johans begäran, mindre text, upplägget inspirerat av modulai.io men egen bakgrund):
-  bara rubriken (stor som hos modulai: `clamp(48px,10.4vw,176px)`, beslut 2026-12-04), en rad i mono under (`hline`, "Fyra utvecklare i Stockholm. Uppdrag som underkonsult eller direkt.")
+  bara rubriken (stor som hos modulai: `clamp(48px,10.4vw,176px)`, beslut 2026-12-04), en rad i mono under (`hline`, "Tre utvecklare i Stockholm. Uppdrag som underkonsult eller direkt.")
   och till höger på samma rad knapparna "Boka introsamtal" och "Se referenser". Ingen etikett ovanför rubriken
   ("JBM Systems AB · Stockholm" togs bort), ingen ingress och inga faktarader (säkerhetsprövning, AI-102, plats och
   "Fakta för avrop ↓" togs bort; det står i Fakta för avrop). Inga årstal här.
@@ -101,14 +101,14 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   sedan rubrik med lite luft emellan, och längst ned text och "Gjort för" (mörkare röd `--sred` så att det klarar AA på de
   ljusa korten; beställarna med stor bokstav, "Statlig myndighet, A-kassa", beslut 2026-12-04).
   Tjänsten heter "Plattform och DevOps", inte "Plattform och drift" (beslut 2026-12-03): vi driftar som konsulter i kundens team,
-  men erbjuder inte drift och förvaltning som bolag med jour, SLA eller hosting. "Går i drift" i hero betyder i produktion), Teamet (före referenserna så att CV:na syns tidigt), Konsultreferenser (fyra referensblad,
+  men erbjuder inte drift och förvaltning som bolag med jour, SLA eller hosting. "Går i drift" i hero betyder i produktion), Teamet (före referenserna så att CV:na syns tidigt), Konsultreferenser (tre referensblad,
   ett per person, + Fler uppdrag), Anlita oss (tre lika kort med samma upplägg: för vem, en lista över vad som ingår och en rad + länk längst ned, alltid med pilen →;
   underleverantör först, AI-förstudie med fast pris, team; beslut 2026-12-03 + "Fakta för avrop" (`#fakta`), Kontakt med bokning.
 - **Fakta för avrop** (omtag 2026-12-03): ett datablad med ram på sidans bakgrund, inte en fjärde panel. Till vänster rubrik
   och en rad (knappen "Kopiera som text" togs bort 2026-12-03 kväll, beslut av Johan).
   Till höger rader med etikett och värde som på referensbladen; en kolumn under 1100 px. Ordning:
   Roller (konturtaggar `.roles`), Bolag (namn, org.nr och "Stockholm", inte Haninge),
-  Säkerhet, Certifiering, Plats och språk, Profiler och CV (direktlänkar till de fyra profil-PDF:erna, `#fpdf`, språket följer
+  Säkerhet, Certifiering, Plats och språk, Profiler och CV (direktlänkar till de tre profil-PDF:erna, `#fpdf`, språket följer
   SV/EN; 2026-12-06), Kontakt. Säte och Avtal är inte egna rader längre (avtalen står under "Som underleverantör").
   Ankaret `#fakta` sitter på en ram utan animering (`.fwrap`) runt `.fakta`: annars räknar webbläsaren hoppet från bladets
   förskjutna läge innan det glidit upp, och rubriken hamnar under kanten. Sektionerna har ingen `scroll-padding` på desktop
@@ -136,9 +136,9 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
 - **Innehåll som data:** `svc` (tjänster, `r` = roller som avrop brukar skrivas med, visas som "Offereras som",
   EN "Roles", `g` = vilka beställare vi gjort det för, hämtat ur referenserna, "Gjort för", EN "Delivered for"), `BAND` (teknikbandet:
   statiskt band under hero med etiketten "Teknik vi arbetar med", vitt i ljust läge och grått i mörkt. Tolv
-  loggor med namnet bredvid (Java, React och Power BI ska synas för mäklare som söker på nyckelord; Google Cloud ersatte Spring Boot 2026-12-01 så att det blir tolv; Docker ersatte Kafka 2026-12-03, beslut av Johan; AWS står kvar på hans begäran, fast AWS ännu inte står i någon profil), alltid i
+  loggor med namnet bredvid (Java, React och Power BI ska synas för mäklare som söker på nyckelord; Google Cloud ersatte Spring Boot 2026-12-01 så att det blir tolv; Docker ersatte Kafka 2026-12-03, beslut av Johan; AWS står kvar på hans begäran, fast AWS ännu inte står i någon profil; Power BI och Google Cloud står inte heller i någon profil sedan 2026-12-11), alltid i
   varumärkesfärg (färgvariant 1, 2026-12-03; tidigare i textfärg med färg vid hover) (`COL`; Java har Javas orange). Fullständiga tekniklistor står i profilerna, inte på sidan (inga långa buzzword-listor). Ingen karusell (beslut 2026-12-01).
-  `ICONS` har SVG-banorna och `COL` varumärkesfärgerna, bara för loggorna i `BAND`), `cases` (fyra konsultreferenser, en per person, som
+  `ICONS` har SVG-banorna och `COL` varumärkesfärgerna, bara för loggorna i `BAND`), `cases` (tre konsultreferenser, en per person, som
   referensblad, som i ett anbud: `d` = en mening om uppdraget (beslut 2026-12-03, detaljerna står i profilerna), `b` = beställare anonymiserad som i profilen, `w`/`r` = konsult och roll, 
   `per` = period ("2024–" visas som "Sedan 2024"), `res` = resultat bara där profilen säger något, `k` = teknik, `s` = profilens filnamn för knappen
   "Johans profil (PDF)"), `more` (Fler uppdrag: en tabell med kolumnerna Beställare, Uppdrag, Konsult (litet runt
@@ -147,7 +147,7 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   står i texten. `team` (`y` = år av erfarenhet, `o` = en rad om personen). Uppdragen gjordes av oss som anställda hos arbetsgivarna, inte i
   JBM Systems, och det står under rubriken tillsammans med att referenser med kontaktpersoner lämnas på begäran.
 - **Porträtt:** WebP-filer i `img/` (laddas lazy, en gång, och återanvänds i bokningen). Visas mindre (max 260 px,
-  kvadratiska; under 600 px liggande teamkort med 88 px porträtt). De vanliga fotona i färg med sina egna bakgrunder, även
+  kvadratiska; teamet i tre kolumner, under 760 px liggande teamkort med 88 px porträtt). De vanliga fotona i färg med sina egna bakgrunder, även
   i profil-PDF:erna (beslut 2026-12-04 kväll, Johan; de svartvita porträtten på mörk bakgrund är borttagna).
 - **CV:** varje person i teamet har knappen "Profil (PDF)" (konturknapp, så att bara bokningen har fyllda knappar), som
   laddar ner den publika profilen (språk följer SV/EN), och bredvid den en ikonknapp till personens LinkedIn (`team.li`,
@@ -224,6 +224,6 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
 
 - Byt den gamla loggan (`jbm.` med röd punkt) där den finns kvar utanför sidan, t.ex. profilbilderna på GitHub och
   LinkedIn. Använd `brand/jbm-profilbild.png`. (Cal.com är bytt 2026-12-03.)
-- Nya porträtt tagna på samma sätt (samma avstånd, ljus och vinkel, med axlarna med), så att de fyra blir jämnare.
-  Malik är tagen långt bort och Sylwester är beskuren vid halsen.
+- Nya porträtt tagna på samma sätt (samma avstånd, ljus och vinkel, med axlarna med), så att de tre blir jämnare.
+  Malik är tagen långt bort.
 - Johans AI-102-badge (Credly) när den finns.

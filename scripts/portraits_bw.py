@@ -18,7 +18,7 @@ Första körningen laddar ner modellen isnet-general-use (cirka 180 MB) till ~/.
 FACE = ansiktsrutan i originalet (överkant, vänsterkant, storlek i px av 600), från scikit-images ansiktsdetektor
 (LBP frontal face). Kör `python3 scripts/portraits_bw.py --detect` för att mäta om när ett original byts.
 Ansiktsrutan skalas till FS px och placeras med överkanten på FY, mitt i bilden. Kroppen tonas ut mot botten mellan
-FADE. Där originalet tar slut ovanför bildens nederkant (Sylwester och Bari är beskurna vid halsen) förlängs kroppen
+FADE. Där originalet tar slut ovanför bildens nederkant (Bari är beskuren vid halsen) förlängs kroppen
 nedåt, men den delen ligger helt i övertoningen.
 
 SOFT = mjukare ton för den som behöver det (beslut 2026-12-04, Johan: Bari såg "lite evil" ut med hård kontrast och
@@ -38,7 +38,7 @@ from scipy import ndimage
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "src" / "assets"
 S = 600
-FACE = {"johan": (136, 167, 230), "malik": (179, 213, 154), "bari": (187, 143, 254), "sylwester": (190, 161, 292)}
+FACE = {"johan": (136, 167, 230), "malik": (179, 213, 154), "bari": (187, 143, 254)}
 FS, FY = 204, 172
 FADE = (410, 600)
 LUM = np.array([0.2126, 0.7152, 0.0722], np.float32)
