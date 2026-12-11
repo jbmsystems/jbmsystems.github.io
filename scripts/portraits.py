@@ -13,7 +13,7 @@ from PIL import Image
 ASSETS = pathlib.Path(__file__).resolve().parent.parent / "src" / "assets"
 SIZE = 520
 
-for name in ["johan", "malik", "bari", "sylwester"]:
+for name in ["johan", "malik", "bari"]:
     im = Image.open(ASSETS / f"{name}.jpg").convert("RGB")
     im = im.resize((SIZE, SIZE), Image.LANCZOS)
     out = ASSETS / f"{name}.webp"

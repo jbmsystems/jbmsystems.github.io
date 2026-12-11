@@ -27,7 +27,7 @@ DIST = ROOT / "dist"
 EMBED: dict[str, str] = {}
 # Loggan (från scripts/logo.py) bäddas in som SVG-kod, så att den tar färgen från CSS (currentColor).
 INLINE = {"LOGO": "logo.svg"}
-PORTRAITS = ["johan", "malik", "bari", "sylwester"]
+PORTRAITS = ["johan", "malik", "bari"]
 ICONS = ["favicon.svg", "favicon-32.png", "apple-touch-icon.png", "og.png"]
 PAGES = {"template.html": "index.html", "404.html": "404.html"}
 
