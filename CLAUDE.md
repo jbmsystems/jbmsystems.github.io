@@ -2,15 +2,20 @@
 
 Konsultbolaget JBM Systems AB (org.nr 559394-4274, Stockholm/Haninge). Tre utvecklare
 (Malik Musovic, Bari Hisham, Johan Marbinah) med 5–7 års
-erfarenhet från bland annat Tietoevry, HiQ och Softronic. Sidan visar de tre (beslut 2026-12-11, Johan): lägg inte till
+erfarenhet som konsulter. Sidan visar de tre (beslut 2026-12-11, Johan): lägg inte till
 fler personer på sidan utan att Johan bett om det. Målet är att vinna uppdrag som underkonsult via konsultmäklare och
 ramavtalsleverantörer, framför allt mot offentlig sektor. Kontakt: kontakt@jbmsystems.se.
+
+**Inga arbetsgivare, kunder, CV eller LinkedIn** (beslut 2026-12-25, Johan): sidan nämner aldrig var vi jobbat eller vilka
+kunderna är, länkar inte till LinkedIn och har inga CV eller profil-PDF:er. Erfarenheten beskrivs allmänt, "som konsulter",
+med bransch och roll. Repot är publikt, så detsamma gäller här: inga arbetsgivare eller kundnamn i kod, commits eller PR:er.
+
 Alla tre är svenska medborgare, kan säkerhetsprövas och jobbar hybrid eller på plats (bekräftat 2026-11-28).
 Johan har AI-102 (Microsoft Certified: Azure AI Engineer Associate).
-Det står i "Fakta för avrop" (raderna Säkerhet, Certifiering och Plats och språk) och i profilerna (rutan "Säkerhet och plats").
-Antal års erfarenhet visas per person på teamkorten (`team.y`, samma text som `years` i profilerna; beslut 2026-12-01,
+Det står i "Fakta för avrop" (raderna Säkerhet, Certifiering och Plats och språk).
+Antal års erfarenhet visas per person på teamkorten (`team.y`; beslut 2026-12-01,
 ersätter beslutet 2026-11-30 att inte visa det). Alltid generellt "X+ års erfarenhet", och kompetensområdena på raden under
-(`team.c`, samma text som `focus` i profilerna, t.ex. "Data / AI"). Inga årstal i hero eller som stora tal.
+(`team.c`, t.ex. "Data / AI"). Inga årstal i hero eller som stora tal.
 
 ## Struktur
 
@@ -18,16 +23,16 @@ ersätter beslutet 2026-11-30 att inte visa det). Alltid generellt "X+ års erfa
 - `src/404.html`: sidan som GitHub Pages visar för adresser som saknas (absoluta sökvägar). `src/static/`: `robots.txt` och
   `sitemap.xml`, kopieras som de är.
 - `src/assets/*.jpg`: porträtten, de vanliga fotona i färg med sina egna bakgrunder (600 px, kvadratiska; samma filer som
-  i `src/assets/original/`), källa för profil-PDF:erna. Beslut 2026-12-04 kväll, Johan ("våra vanliga bilder"); ersätter
+  i `src/assets/original/`), källa för WebP-filerna. Beslut 2026-12-04 kväll, Johan ("våra vanliga bilder"); ersätter
   de svartvita porträtten på mörk bakgrund från samma dag. `scripts/portraits_bw.py` (friläggning, svartvitt på samma
   mörka bakgrund, `SOFT` för Bari) ligger kvar om ni vill tillbaka, men kör den inte: den skriver över porträtten.
-  `src/assets/*.webp`: samma porträtt i 520 px för sidan (genereras av `scripts/portraits.py`). Kör båda och sedan
-  `scripts/profiles.py` om ett foto byts. `src/assets/azure.png`: Azure-loggan i färg (128 px).
+  `src/assets/*.webp`: samma porträtt i 520 px för sidan (genereras av `scripts/portraits.py`). Kör det
+  om ett foto byts. `src/assets/azure.png`: Azure-loggan i färg (128 px).
   `src/assets/logo.svg`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: loggan och ikonerna (genereras av `scripts/logo.py`).
   `src/assets/og.png`: delningsbilden 1200 × 630 (genereras av `scripts/og.py`; kör den om rubriken i hero eller loggan ändras).
 - `scripts/build.py`: bygger hela sajten till `dist/` (ignoreras av git): `index.html` med loggan som SVG-kod (`{{LOGO}}`,
-  färg via currentColor), `404.html`, `img/*.webp`, `img/azure.png`, `fonts/`, ikonerna, `og.png`, `robots.txt`,
-  `sitemap.xml` och `profiler/`. Porträtten och typsnitten är egna filer sedan 2026-12-03 (sidan gick från 660 till 110 kB).
+  färg via currentColor), `404.html`, `img/*.webp`, `img/azure.png`, `fonts/`, ikonerna, `og.png`, `robots.txt` och
+  `sitemap.xml`. Porträtten och typsnitten är egna filer sedan 2026-12-03 (sidan gick från 660 till 110 kB).
   **Förrendering** (2026-12-06): build.py kör sidan i Chromium utan nät (Playwright, reducerad rörelse) och skriver in det
   som `render()` ritar för teknikbandet, tjänsterna, teamet, referenserna och Fler uppdrag på svenska, så att sökmotorer,
   AI-sök och länkförhandsvisningar som inte kör JavaScript ser innehållet. `render()` skriver samma sak igen när sidan
@@ -36,14 +41,13 @@ ersätter beslutet 2026-11-30 att inte visa det). Alltid generellt "X+ års erfa
 - `scripts/logo.py`: bygger loggan av glyferna i `src/fonts` (kräver `pip install fonttools brotli playwright`) och skriver
   filerna i `src/assets` och `brand/`. Kör den om loggan ändras; rita inte om loggan för hand.
 - `brand/`: loggfiler att använda utanför sidan: `jbm-logo-svart.svg`/`-vit.svg` (ljus/mörk bakgrund), `jbm-systems-*.svg`
-  (med SYSTEMS, för anbud, CV-mallar och mejlsignatur), `jbm-ikon.svg`/`-512.png` och `jbm-profilbild.png`/`jbm-avatar-200.png`
+  (med SYSTEMS, för anbud och mejlsignatur), `jbm-ikon.svg`/`-512.png` och `jbm-profilbild.png`/`jbm-avatar-200.png`
   (LinkedIn).
 - **Loggan** (beslut 2026-12-03, förslag B, ersätter `jbm.` med röd punkt): "jbm" i Hanken Grotesk 600 där pricken över j:et
   är en röd kvadrat (#e5352b), ingen punkt efter. Ikonen/favicon är j:et med röd prick på en mörk ruta (#151515). Loggan
-  står i menyn, sidfoten (liten och stor) och i profil-PDF:erna.
-- `profiler/*.pdf`: ensidiga konsultprofiler per person, på svenska och engelska. Genereras från
-  `src/profiles.json` med `python3 scripts/profiles.py` (kräver Playwright) och checkas in.
-  `src/fonts/` har typsnitten (OFL) som bäddas in i PDF:erna.
+  står i menyn och sidfoten (liten och stor).
+- `src/fonts/`: typsnitten (OFL).
+- Profil-PDF:erna och skriptet som skapade dem är borttagna ur repot (2026-12-25). Lägg inte tillbaka dem här.
 
 Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server -d dist 8000` och öppna http://localhost:8000
 (direkt från fil laddar webbläsaren inte typsnitten). Kontrollera både ljust och mörkt läge samt SV/EN, och mobil.
@@ -99,17 +103,16 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   med bärnstensring. Färgstoppen står i `SG`, kortens bakgrund i `--s1`–`--s4` per läge och skenets styrka i `--sgo`
   (svagare i mörkt läge). Skenen ritas i canvas (brus i övergångarna) när besökaren närmar sig Tjänster. Överst roller,
   sedan rubrik med lite luft emellan, och längst ned text och "Gjort för" (mörkare röd `--sred` så att det klarar AA på de
-  ljusa korten; beställarna med stor bokstav, "Statlig myndighet, A-kassa", beslut 2026-12-04).
+  ljusa korten; branscherna med stor bokstav, "Offentlig sektor, Finans", beslut 2026-12-04).
   Tjänsten heter "Plattform och DevOps", inte "Plattform och drift" (beslut 2026-12-03): vi driftar som konsulter i kundens team,
-  men erbjuder inte drift och förvaltning som bolag med jour, SLA eller hosting. "Går i drift" i hero betyder i produktion), Teamet (före referenserna så att CV:na syns tidigt), Konsultreferenser (tre referensblad,
-  ett per person, + Fler uppdrag), Anlita oss (tre lika kort med samma upplägg: för vem, en lista över vad som ingår och en rad + länk längst ned, alltid med pilen →;
+  men erbjuder inte drift och förvaltning som bolag med jour, SLA eller hosting. "Går i drift" i hero betyder i produktion), Teamet (före referenserna), Konsultreferenser (tre referensblad
+  + Fler uppdrag), Anlita oss (tre lika kort med samma upplägg: för vem, en lista över vad som ingår och en rad + länk längst ned, alltid med pilen →;
   underleverantör först, AI-förstudie med fast pris, team; beslut 2026-12-03 + "Fakta för avrop" (`#fakta`), Kontakt med bokning.
 - **Fakta för avrop** (omtag 2026-12-03): ett datablad med ram på sidans bakgrund, inte en fjärde panel. Till vänster rubrik
   och en rad (knappen "Kopiera som text" togs bort 2026-12-03 kväll, beslut av Johan).
   Till höger rader med etikett och värde som på referensbladen; en kolumn under 1100 px. Ordning:
   Roller (konturtaggar `.roles`), Bolag (namn, org.nr och "Stockholm", inte Haninge),
-  Säkerhet, Certifiering, Plats och språk, Profiler och CV (direktlänkar till de tre profil-PDF:erna, `#fpdf`, språket följer
-  SV/EN; 2026-12-06), Kontakt. Säte och Avtal är inte egna rader längre (avtalen står under "Som underleverantör").
+  Säkerhet, Certifiering, Plats och språk, Kontakt (raden Profiler och CV togs bort 2026-12-25). Säte och Avtal är inte egna rader längre (avtalen står under "Som underleverantör").
   Ankaret `#fakta` sitter på en ram utan animering (`.fwrap`) runt `.fakta`: annars räknar webbläsaren hoppet från bladets
   förskjutna läge innan det glidit upp, och rubriken hamnar under kanten. Sektionerna har ingen `scroll-padding` på desktop
   (bara under 900 px), eftersom de har egen luft överst.
@@ -134,27 +137,20 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   canonical, Open Graph och Twitter-kort med `og.png`, JSON-LD (Organization med org.nr), favicon som filer,
   `robots.txt`, `sitemap.xml` och en egen 404-sida.
 - **Innehåll som data:** `svc` (tjänster, `r` = roller som avrop brukar skrivas med, visas som "Offereras som",
-  EN "Roles", `g` = vilka beställare vi gjort det för, hämtat ur referenserna, "Gjort för", EN "Delivered for"), `BAND` (teknikbandet:
+  EN "Roles", `g` = branscher vi gjort det för, hämtat ur referenserna, "Gjort för", EN "Delivered for"), `BAND` (teknikbandet:
   statiskt band under hero med etiketten "Teknik vi arbetar med", vitt i ljust läge och grått i mörkt. Tolv
-  loggor med namnet bredvid (Java, React och Power BI ska synas för mäklare som söker på nyckelord; Google Cloud ersatte Spring Boot 2026-12-01 så att det blir tolv; Docker ersatte Kafka 2026-12-03, beslut av Johan; AWS står kvar på hans begäran, fast AWS ännu inte står i någon profil; Power BI och Google Cloud står inte heller i någon profil sedan 2026-12-11), alltid i
-  varumärkesfärg (färgvariant 1, 2026-12-03; tidigare i textfärg med färg vid hover) (`COL`; Java har Javas orange). Fullständiga tekniklistor står i profilerna, inte på sidan (inga långa buzzword-listor). Ingen karusell (beslut 2026-12-01).
-  `ICONS` har SVG-banorna och `COL` varumärkesfärgerna, bara för loggorna i `BAND`), `cases` (tre konsultreferenser, en per person, som
-  referensblad, som i ett anbud: `d` = en mening om uppdraget (beslut 2026-12-03, detaljerna står i profilerna), `b` = beställare anonymiserad som i profilen, `w`/`r` = konsult och roll, 
-  `per` = period ("2024–" visas som "Sedan 2024"), `res` = resultat bara där profilen säger något, `k` = teknik, `s` = profilens filnamn för knappen
-  "Johans profil (PDF)"), `more` (Fler uppdrag: en tabell med kolumnerna Beställare, Uppdrag, Konsult (litet runt
-  porträtt och förnamn) och Period under en rubrik i Hanken; under 1100 px står beställaren ovanför uppdraget och under 760 px
-  blir varje rad ett litet kort; beslut 2026-12-04). Alla är hämtade ur profilerna. Inga stora tal; siffrorna
-  står i texten. `team` (`y` = år av erfarenhet, `o` = en rad om personen). Uppdragen gjordes av oss som anställda hos arbetsgivarna, inte i
-  JBM Systems, och det står under rubriken tillsammans med att referenser med kontaktpersoner lämnas på begäran.
+  loggor med namnet bredvid (Java, React och Power BI ska synas för mäklare som söker på nyckelord; Google Cloud ersatte Spring Boot 2026-12-01 så att det blir tolv; Docker ersatte Kafka 2026-12-03, beslut av Johan; AWS står kvar på hans begäran, fast inget av uppdragen använder AWS; inte heller Power BI eller Google Cloud sedan 2026-12-11), alltid i
+  varumärkesfärg (färgvariant 1, 2026-12-03; tidigare i textfärg med färg vid hover) (`COL`; Java har Javas orange). Inga långa buzzword-listor. Ingen karusell (beslut 2026-12-01).
+  `ICONS` har SVG-banorna och `COL` varumärkesfärgerna, bara för loggorna i `BAND`), `cases` (tre konsultreferenser som
+  referensblad: `d` = en mening om uppdraget, `b` = bransch, `r` = konsultens roll, `res` = resultat när det finns ett, `k` = teknik),
+  `more` (Fler uppdrag: en tabell med kolumnerna Bransch, Uppdrag och Konsult (rollen) under en rubrik i Hanken; under 1100 px
+  står branschen ovanför uppdraget och under 760 px blir varje rad ett litet kort). Uppdragen visas utan namn, period och
+  detaljer som gör att beställaren går att gissa (2026-12-25). Inga stora tal. `team` (`y` = år av erfarenhet, `o` = en rad om personen). Under rubriken står att det är
+  uppdrag vi har gjort som konsulter, utanför JBM Systems, och att referenser lämnas på begäran. Ta inte bort "utanför JBM
+  Systems": bolaget har inga egna referenser än, och det ska inte se ut så.
 - **Porträtt:** WebP-filer i `img/` (laddas lazy, en gång, och återanvänds i bokningen). Visas mindre (max 260 px,
-  kvadratiska; teamet i tre kolumner, under 760 px liggande teamkort med 88 px porträtt). De vanliga fotona i färg med sina egna bakgrunder, även
-  i profil-PDF:erna (beslut 2026-12-04 kväll, Johan; de svartvita porträtten på mörk bakgrund är borttagna).
-- **CV:** varje person i teamet har knappen "Profil (PDF)" (konturknapp, så att bara bokningen har fyllda knappar), som
-  laddar ner den publika profilen (språk följer SV/EN), och bredvid den en ikonknapp till personens LinkedIn (`team.li`,
-  öppnas i ny flik). Länken "Begär fullständigt CV" är borttagen (beslut 2026-12-03); att fullständiga CV lämnas på
-  begäran står i Fakta för avrop. LinkedIn-länkarna står bara på sidan, inte i profil-PDF:erna.
-  Profilerna har inga personliga kontaktuppgifter och inga slutkundsnamn utöver de som redan
-  står på sidan. Fullständiga CV:n med kunder och referenser skickas bara på begäran.
+  kvadratiska; teamet i tre kolumner, under 760 px liggande teamkort med 88 px porträtt). De vanliga fotona i färg med sina egna bakgrunder
+  (beslut 2026-12-04 kväll, Johan; de svartvita porträtten på mörk bakgrund är borttagna).
 - **Bokning:** `CAL_LINK = 'jbmsystems/introsamtal'` bäddar in Cal.com inline i `#calembed`. Cal.com laddas först när
   besökaren närmar sig Kontakt (900 px före), klickar på en bokningslänk eller kommer till `#kontakt` direkt.
   Blockeras Cal.com (skriptet ger fel eller Cal.com säger `linkFailed`, vanligt på myndighetsnät) visas ett eget reservkort
@@ -196,16 +192,15 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
 
 - Ton: rak, personlig, från riktiga människor. **Inte säljig, inte "cringe".**
 - Skriv aldrig att bolaget är "litet".
-- Kunder anonymiseras på sidan (beslut 2026-12-03): beställare som bransch eller typ ("Statlig myndighet", "Bank"),
-  inga detaljer som pekar ut vem det är, och ingen arbetsgivare på referensbladen eller i "Fler uppdrag" (bara år).
-  Arbetsgivarna står kvar som bakgrund i hero och på teamkorten, och i profil-PDF:erna som i ett vanligt CV.
+- Kunder anges bara som bransch ("Offentlig sektor", "Finans", "Handel"; beslut 2026-12-25, ersätter 2026-12-03), och inga
+  arbetsgivare nämns någonstans på sidan, inte heller i metadata. Utbildning och certifiering får stå kvar.
 - Priser: inga priser och inget "gratis" eller "rabatterat" på sidan (beslut 2026-12-03). Förstudien säger
   "Fast pris, offert efter ett första samtal" och introsamtalet kallas kostnadsfritt. Rabatt på en första pilot ges i offerten.
 - Inga påhittade siffror, kunder eller citat. Allt ska gå att stå för.
 - **Loggor:** bandet visar teknikloggor från Simple Icons (beslut 2026-11-28). Azure är den officiella
   färgloggan som ägarna skickade (`src/assets/azure.png`, visas via `IMG` i template.html; i färg även
   i bandet). AWS, Power BI,
-  Azure DevOps, OpenAI (för Azure OpenAI) och LinkedIn (teamkorten) är hämtade från `simple-icons@10.0.0`, eftersom de är
+  Azure DevOps och OpenAI (för Azure OpenAI) är hämtade från `simple-icons@10.0.0`, eftersom de är
   borttagna i senare versioner. Javas kaffekopp är hämtad från `simple-icons@6.23.0` av samma skäl
   (inte Duke-maskoten från `openjdk`, beslut 2026-12-03). Docker är hämtad från `simple-icons@10.0.0` (färg #2496ED). Klartecken för Microsoft- och AWS-loggorna finns enligt ägarna.
   Rita inte egna versioner av varumärkesloggor, hämta dem från ett ikonbibliotek eller officiell källa.

@@ -9,7 +9,7 @@ Kör från repots rot när loggan ändras (filerna checkas in, deployen behöver
     python3 scripts/logo.py
 
 Skriver:
-  src/assets/logo.svg              ordbilden med currentColor, bäddas in i sidan och profilerna
+  src/assets/logo.svg              ordbilden med currentColor, bäddas in i sidan
   src/assets/favicon.svg           ikonen (j med röd prick på mörk ruta), favicon
   src/assets/favicon-32.png        reservfavicon för webbläsare utan SVG-favicon
   src/assets/apple-touch-icon.png  180 px, för hemskärmen på iPhone

@@ -7,7 +7,7 @@
   dist/img/*.webp        porträtten (520 px, skapade av scripts/portraits.py), och img/azure.png
   dist/fonts/*.woff2     typsnitten, så att inget hämtas från Google
   dist/favicon.svg, favicon-32.png, apple-touch-icon.png, og.png
-  dist/robots.txt, sitemap.xml, profiler/*.pdf
+  dist/robots.txt, sitemap.xml
 
 Kör från repots rot:  python3 scripts/build.py   och öppna sedan dist/index.html.
 Deployen (.github/workflows/deploy.yml) kör samma skript och publicerar dist/.
@@ -114,12 +114,11 @@ def main() -> int:
         shutil.copy2(ASSETS / name, DIST / name)
     shutil.copytree(SRC / "fonts", DIST / "fonts")
     shutil.copytree(SRC / "static", DIST, dirs_exist_ok=True)
-    shutil.copytree(ROOT / "profiler", DIST / "profiler")
     (DIST / ".nojekyll").touch()
     prerender(DIST / "index.html")
-    total = sum(f.stat().st_size for f in DIST.rglob("*") if f.is_file() and f.parent.name != "profiler")
+    total = sum(f.stat().st_size for f in DIST.rglob("*") if f.is_file())
     page = (DIST / "index.html").stat().st_size
-    print(f"Byggde dist/ (index.html {page // 1024} kB, allt utom profilerna {total // 1024} kB)")
+    print(f"Byggde dist/ (index.html {page // 1024} kB, allt {total // 1024} kB)")
     return 0
 
 
