@@ -4,7 +4,7 @@
 Kör från repots rot när ett porträtt byts (filerna checkas in, deployen behöver inte köra detta):
     pip install pillow
     python3 scripts/portraits.py
-JPG-filerna är kvar som källa och används i profil-PDF:erna.
+JPG-filerna är kvar som källa.
 """
 import pathlib
 
