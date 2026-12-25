@@ -7,7 +7,7 @@
   dist/img/*.webp        porträtten (520 px, skapade av scripts/portraits.py), och img/azure.png
   dist/fonts/*.woff2     typsnitten, så att inget hämtas från Google
   dist/favicon.svg, favicon-32.png, apple-touch-icon.png, og.png
-  dist/robots.txt, sitemap.xml
+  dist/robots.txt
 
 Kör från repots rot:  python3 scripts/build.py   och öppna sedan dist/index.html.
 Deployen (.github/workflows/deploy.yml) kör samma skript och publicerar dist/.
