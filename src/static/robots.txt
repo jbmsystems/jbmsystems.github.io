@@ -1,4 +1,4 @@
+# Sidan ska inte synas i sökmotorer. Det styrs av noindex i sidornas <head>, och därför får sidorna läsas:
+# blockeras de här ser sökmotorn aldrig noindex och adressen kan ligga kvar i sökresultaten.
 User-agent: *
 Allow: /
-
-Sitemap: https://jbmsystems.se/sitemap.xml

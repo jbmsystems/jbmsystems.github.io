@@ -10,6 +10,10 @@ ramavtalsleverantörer, framför allt mot offentlig sektor. Kontakt: kontakt@jbm
 kunderna är, länkar inte till LinkedIn och har inga CV eller profil-PDF:er. Erfarenheten beskrivs allmänt, "som konsulter",
 med bransch och roll. Repot är publikt, så detsamma gäller här: inga arbetsgivare eller kundnamn i kod, commits eller PR:er.
 
+**Sidan ska inte synas i Google eller andra sökmotorer** (beslut 2026-12-25, Johan): `index.html` och `404.html` har
+`<meta name="robots" content="noindex, noimageindex">`. Blockera inte sidan i `robots.txt`, för då kan Google inte läsa
+noindex och adressen kan ligga kvar i sökresultaten. Ingen `sitemap.xml`. Nya sidor ska ha samma tagg.
+
 Alla tre är svenska medborgare, kan säkerhetsprövas och jobbar hybrid eller på plats (bekräftat 2026-11-28).
 Johan har AI-102 (Microsoft Certified: Azure AI Engineer Associate).
 Det står i "Fakta för avrop" (raderna Säkerhet, Certifiering och Plats och språk).
@@ -20,8 +24,8 @@ ersätter beslutet 2026-11-30 att inte visa det). Alltid generellt "X+ års erfa
 ## Struktur
 
 - `src/template.html`: **källan**. All HTML, CSS och JS ligger i en fil. Redigera bara den här.
-- `src/404.html`: sidan som GitHub Pages visar för adresser som saknas (absoluta sökvägar). `src/static/`: `robots.txt` och
-  `sitemap.xml`, kopieras som de är.
+- `src/404.html`: sidan som GitHub Pages visar för adresser som saknas (absoluta sökvägar). `src/static/`: `robots.txt`,
+  kopieras som den är.
 - `src/assets/*.jpg`: porträtten, de vanliga fotona i färg med sina egna bakgrunder (600 px, kvadratiska; samma filer som
   i `src/assets/original/`), källa för WebP-filerna. Beslut 2026-12-04 kväll, Johan ("våra vanliga bilder"); ersätter
   de svartvita porträtten på mörk bakgrund från samma dag. `scripts/portraits_bw.py` (friläggning, svartvitt på samma
@@ -31,11 +35,11 @@ ersätter beslutet 2026-11-30 att inte visa det). Alltid generellt "X+ års erfa
   `src/assets/logo.svg`, `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: loggan och ikonerna (genereras av `scripts/logo.py`).
   `src/assets/og.png`: delningsbilden 1200 × 630 (genereras av `scripts/og.py`; kör den om rubriken i hero eller loggan ändras).
 - `scripts/build.py`: bygger hela sajten till `dist/` (ignoreras av git): `index.html` med loggan som SVG-kod (`{{LOGO}}`,
-  färg via currentColor), `404.html`, `img/*.webp`, `img/azure.png`, `fonts/`, ikonerna, `og.png`, `robots.txt` och
-  `sitemap.xml`. Porträtten och typsnitten är egna filer sedan 2026-12-03 (sidan gick från 660 till 110 kB).
+  färg via currentColor), `404.html`, `img/*.webp`, `img/azure.png`, `fonts/`, ikonerna, `og.png` och
+  `robots.txt`. Porträtten och typsnitten är egna filer sedan 2026-12-03 (sidan gick från 660 till 110 kB).
   **Förrendering** (2026-12-06): build.py kör sidan i Chromium utan nät (Playwright, reducerad rörelse) och skriver in det
-  som `render()` ritar för teknikbandet, tjänsterna, teamet, referenserna och Fler uppdrag på svenska, så att sökmotorer,
-  AI-sök och länkförhandsvisningar som inte kör JavaScript ser innehållet. `render()` skriver samma sak igen när sidan
+  som `render()` ritar för teknikbandet, tjänsterna, teamet, referenserna och Fler uppdrag på svenska, så att länkförhandsvisningar
+  och AI-verktyg som inte kör JavaScript ser innehållet. `render()` skriver samma sak igen när sidan
   laddas. Deployen installerar Playwright och använder Chrome på byggmaskinen; saknas Playwright lokalt byggs sidan utan
   förrendering (med en varning). Därför är Azure-loggan en egen fil, inte base64 (annars hamnar den två gånger i sidan).
 - `scripts/logo.py`: bygger loggan av glyferna i `src/fonts` (kräver `pip install fonttools brotli playwright`) och skriver
@@ -133,9 +137,9 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   klickar på SV/EN (inte vid sidladdning), så sidan behöver ingen kakbanner.
 - **Typsnitt:** Hanken Grotesk och JetBrains Mono från `src/fonts` (ligger i `dist/fonts`), inte från Google Fonts, så att
   besökarnas IP-adresser inte skickas till Google.
-- **Sökning och delning:** titel "JBM Systems | Konsulter inom AI, data och plattform i Stockholm", beskrivning,
+- **Sökning och delning:** noindex sedan 2026-12-25 (se överst). Titel "JBM Systems | Konsulter inom AI, data och plattform i Stockholm", beskrivning,
   canonical, Open Graph och Twitter-kort med `og.png`, JSON-LD (Organization med org.nr), favicon som filer,
-  `robots.txt`, `sitemap.xml` och en egen 404-sida.
+  `robots.txt` och en egen 404-sida.
 - **Innehåll som data:** `svc` (tjänster, `r` = roller som avrop brukar skrivas med, visas som "Offereras som",
   EN "Roles", `g` = branscher vi gjort det för, hämtat ur referenserna, "Gjort för", EN "Delivered for"), `BAND` (teknikbandet:
   statiskt band under hero med etiketten "Teknik vi arbetar med", vitt i ljust läge och grått i mörkt. Tolv
