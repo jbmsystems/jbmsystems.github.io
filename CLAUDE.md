@@ -73,7 +73,8 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   överst (`.pill`, mörk med 50 % täckning, blur och mättnad, som frostat glas; beslut 2026-12-03 kväll, variant A, ersätter 90 %
   och 66 %. Texten i menyn är vit med en svag skugga (`text-shadow`) så att den klarar AA även över vita ytor; gå inte under 50 %.
   Valt språk har ljusare bakgrund) med loggan, länkar i JetBrains Mono versaler, SV/EN, temaknapp och "Kontakta oss" (EN "Contact us"). Alla andra knappar och länkar till bokningen säger "Boka introsamtal"
-  (EN "Book an intro call"), en och samma text (beslut 2026-12-03).
+  (EN "Book an intro call"), en och samma text (beslut 2026-12-03), utom kortet System till fast pris som säger "Boka en demo"
+  (EN "Book a demo") och går till samma bokning (beslut 2026-12-28).
   Alla kontroller i menyn har samma höjd (42 px) och radie (6 px) och inga egna ramar. "Kontakta oss" är en ljus, fylld knapp utan röd ruta (beslut 2026-12-03).
   Överst och när man scrollar uppåt syns hela menyn. Scrollar man nedåt förbi hero fälls den ihop till bara
   loggan (klassen `min`, `.pfold` animeras med `grid-template-columns`); hover eller tangentbordsfokus fäller ut
@@ -109,9 +110,11 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   sedan rubrik med lite luft emellan, och längst ned text och "Gjort för" (mörkare röd `--sred` så att det klarar AA på de
   ljusa korten; branscherna med stor bokstav, "Offentlig sektor, Finans", beslut 2026-12-04).
   Tjänsten heter "Plattform och DevOps", inte "Plattform och drift" (beslut 2026-12-03): vi driftar som konsulter i kundens team,
-  men erbjuder inte drift och förvaltning som bolag med jour, SLA eller hosting. "Går i drift" i hero betyder i produktion), Teamet (före referenserna), Konsultreferenser (tre referensblad
+  men erbjuder inte drift och förvaltning som egen tjänst med jour, SLA eller hosting. Undantag sedan 2026-12-28: för system vi själva
+  levererar till fast pris ingår "Drift, support och utbildning" (kortet under Anlita oss). "Går i drift" i hero betyder i produktion), Teamet (före referenserna), Konsultreferenser (tre referensblad
   + Fler uppdrag), Anlita oss (tre lika kort med samma upplägg: för vem, en lista över vad som ingår och en rad + länk längst ned, alltid med pilen →;
-  underleverantör först, AI-förstudie med fast pris, team; beslut 2026-12-03 + "Fakta för avrop" (`#fakta`), Kontakt med bokning.
+  underleverantör först, AI-förstudie med fast pris, System till fast pris för kommuner och myndigheter som direktupphandling eller
+  anbud; beslut 2026-12-28, ersätter kortet "Som team" som överlappade med underleverantörskortet) + "Fakta för avrop" (`#fakta`), Kontakt med bokning.
 - **Fakta för avrop** (omtag 2026-12-03): ett datablad med ram på sidans bakgrund, inte en fjärde panel. Till vänster rubrik
   och en rad (knappen "Kopiera som text" togs bort 2026-12-03 kväll, beslut av Johan).
   Till höger rader med etikett och värde som på referensbladen; en kolumn under 1100 px. Ordning:
