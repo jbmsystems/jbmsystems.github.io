@@ -113,8 +113,8 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   men erbjuder inte drift och förvaltning som egen tjänst med jour, SLA eller hosting. Undantag sedan 2026-12-28: för system vi själva
   levererar till fast pris ingår "Drift, support och utbildning" (kortet under Anlita oss). "Går i drift" i hero betyder i produktion), Teamet (före referenserna), Konsultreferenser (tre referensblad
   + Fler uppdrag), Anlita oss (tre lika kort med samma upplägg: för vem, en lista över vad som ingår och en rad + länk längst ned, alltid med pilen →;
-  underleverantör först, AI-förstudie med fast pris, System till fast pris för kommuner och myndigheter som direktupphandling eller
-  anbud; beslut 2026-12-28, ersätter kortet "Som team" som överlappade med underleverantörskortet) + "Fakta för avrop" (`#fakta`), Kontakt med bokning.
+  System till fast pris för kommuner och myndigheter som direktupphandling eller anbud först, sedan underleverantör och AI-förstudie
+  med fast pris; beslut 2026-12-28, Johan. System till fast pris ersätter kortet "Som team" som överlappade med underleverantörskortet) + "Fakta för avrop" (`#fakta`), Kontakt med bokning.
 - **Fakta för avrop** (omtag 2026-12-03): ett datablad med ram på sidans bakgrund, inte en fjärde panel. Till vänster rubrik
   och en rad (knappen "Kopiera som text" togs bort 2026-12-03 kväll, beslut av Johan).
   Till höger rader med etikett och värde som på referensbladen; en kolumn under 1100 px. Ordning:
@@ -211,8 +211,8 @@ Efter varje ändring: `python3 scripts/build.py`, sedan `python3 -m http.server 
   borttagna i senare versioner. Javas kaffekopp är hämtad från `simple-icons@6.23.0` av samma skäl
   (inte Duke-maskoten från `openjdk`, beslut 2026-12-03). Docker är hämtad från `simple-icons@10.0.0` (färg #2496ED). Klartecken för Microsoft- och AWS-loggorna finns enligt ägarna.
   Rita inte egna versioner av varumärkesloggor, hämta dem från ett ikonbibliotek eller officiell källa.
-- Sidan riktar sig främst till mäklare och ramavtalsleverantörer: "Som underleverantör" står först under
-  Anlita oss. Skriv inte "Inga mellanhänder" och länka inte till frilansare (underleverantörer får ofta inte
+- Sidan riktar sig till mäklare och ramavtalsleverantörer, och till kommuner och myndigheter som köper direkt: "System till
+  fast pris" står först under Anlita oss, sedan "Som underleverantör" (beslut 2026-12-28, Johan). Skriv inte "Inga mellanhänder" och länka inte till frilansare (underleverantörer får ofta inte
   anlita egna underleverantörer).
 - Medvetet borttaget, lägg inte tillbaka: sidolinjal med siffror, ez.gg, AI-flödesexemplet,
   "Hämtat från våra uppdrag, inte från en önskelista.", "Calm on the surface, order under the hood",
